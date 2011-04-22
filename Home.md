@@ -17,7 +17,7 @@ Everyone knows that testing is good for your health and REST is good for your sa
 In order to do thorough testing of your RESTful service, you'll have to make actual HTTP requests and check the actual HTTP responses from your service.  REST driver makes this as easy as:
 
 ```java
-    Response response = get(new GetRequest("http://www.example.com", null));
+    Response response = get( "http://www.example.com" );
 
     assertThat(response, hasStatusCode(200));
     assertThat(response.getContent(), is("Content"));
