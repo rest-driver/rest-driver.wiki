@@ -2,8 +2,8 @@
 Test Driver to test your RESTful services and clients
 
 There are two libraries here:
-  * REST driver - for testing your RESTful service
-  * HTTP testbench - for testing your RESTful client
+* REST driver - for testing your RESTful service
+* HTTP testbench - for testing your RESTful client
 
 ##Goals
 
