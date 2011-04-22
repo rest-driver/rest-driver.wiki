@@ -16,6 +16,7 @@ In order to do thorough testing of your RESTful service, you'll have to make act
 
 ```java
     Response response = get(new GetRequest("http://www.example.com", null));
+
     assertThat(response, hasStatusCode(200));
     assertThat(response.getContent(), is("Content"));
 ```
