@@ -1,1 +1,37 @@
-Welcome to the rest-driver wiki!
+=REST driver=
+Test Driver to test your RESTful services and clients
+
+There are two libraries here:
+  * REST driver - for testing your RESTful service
+  * HTTP testbench - for testing your RESTful client
+
+==Goals==
+
+Everyone knows that testing is good for your health and REST is good for your sanity.  We want to make it easy to keep both in check by allowing you to write _quick_, _readable_, _fluid_ tests which are easy to refactor and allow excellent error handling/reporting.  So we provide these libraries to test from both ends of the pipe.
+
+==REST driver==
+
+In order to do thorough testing of your RESTful service, you'll have to make actual HTTP requests and check the actual HTTP responses from your service.  REST driver makes this as easy as:
+
+{{{
+    Response response = get(new GetRequest("http://www.example.com", null));
+    assertThat(response, hasStatusCode(200));
+    assertThat(response.getContent(), is("Content"));
+}}}
+
+And we provide HamCrest matchers for easy assertion on your XML or JSON representations.
+
+==HTTP testbench==
+
+If you have a client for a RESTful service, it's not ideal to have an actual service running somewhere to test against.  This is difficult to keep on top of, makes for brittle/flickering tests, and tightly couples your tests to someone else's code.
+
+We provide a mock-like interface which launches a real HTTP server and allows setup like this:
+
+{{{
+    new TestBenchFactory()
+            .createBenchServer()
+            .addExpectation(new BenchRequest("/"), 
+                            new BenchResponse("Content"));
+}}}
+
+The server will listen for a requests and respond with the replies you set.  Any unexpected action or unmet expectation will fail your tests.
