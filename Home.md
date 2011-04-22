@@ -12,7 +12,7 @@ There are two libraries here:
 
 Everyone knows that testing is good for your health and REST is good for your sanity.  We want to make it easy to keep both in check by allowing you to write _quick_, _readable_, _fluid_ tests which are easy to refactor and give excellent error handling/reporting.  So we provide these libraries to test from both ends of the pipe.
 
-##REST driver
+##REST server driver
 
 In order to do thorough testing of your RESTful service, you'll have to make actual HTTP requests and check the actual HTTP responses from your service.  REST driver makes this as easy as:
 
@@ -25,7 +25,7 @@ In order to do thorough testing of your RESTful service, you'll have to make act
 
 And we provide [Hamcrest](http://code.google.com/p/hamcrest/) matchers for easy assertion on your XML or JSON representations.
 
-##HTTP testbench
+##REST client driver
 
 If you have a client for a RESTful service, it's not ideal to have an actual service running somewhere to test against.  This is difficult to keep on top of, makes for brittle/flickering tests, and tightly couples your tests to someone else's code.
 
