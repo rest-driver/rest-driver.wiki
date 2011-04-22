@@ -10,7 +10,7 @@ Issues relating to milestone 1.0.0 are [here](https://github.com/rest-driver/res
 
 ## Version 2
 
-Improvements and enhancements.
+Improvements and enhancements to core functionality.  Better error diagnosis especially.
 
 Issues relating to milestone 2.0.0 are [here](https://github.com/rest-driver/rest-driver/issues?milestone=2).
 
