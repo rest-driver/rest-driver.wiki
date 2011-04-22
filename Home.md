@@ -21,7 +21,7 @@ In order to do thorough testing of your RESTful service, you'll have to make act
     assertThat(response.getContent(), is("Content"));
 ```
 
-And we provide HamCrest matchers for easy assertion on your XML or JSON representations.
+And we provide [Hamcrest](http://code.google.com/p/hamcrest/) matchers for easy assertion on your XML or JSON representations.
 
 ##HTTP testbench
 
