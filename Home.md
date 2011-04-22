@@ -6,6 +6,8 @@ There are two libraries here:
 * REST driver - for testing your RESTful service
 * HTTP testbench - for testing your RESTful client
 
+[[Downloads]]
+
 ##Goals
 
 Everyone knows that testing is good for your health and REST is good for your sanity.  We want to make it easy to keep both in check by allowing you to write _quick_, _readable_, _fluid_ tests which are easy to refactor and allow excellent error handling/reporting.  So we provide these libraries to test from both ends of the pipe.
