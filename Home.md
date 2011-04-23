@@ -20,7 +20,7 @@ In order to do thorough testing of your RESTful service, you'll have to make act
     Response response = get( "http://www.example.com" );
 
     assertThat(response, hasStatusCode(200));
-    assertThat(response.getContent(), is("Content"));
+    assertThat(response.asJson(), hasJsonValue("name", containsString("jeff")));
 ```
 
 And we provide [Hamcrest](http://code.google.com/p/hamcrest/) matchers for easy assertion on your XML or JSON representations.
