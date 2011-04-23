@@ -23,8 +23,6 @@ In order to do thorough testing of your RESTful service, you'll have to make act
     assertThat(response.asJson(), hasJsonValue("name", containsString("jeff")));
 ```
 
-And we provide [Hamcrest](http://code.google.com/p/hamcrest/) matchers for easy assertion on your XML or JSON representations.
-
 ##REST client driver
 
 If you have a client for a RESTful service, it's not ideal to have an actual service running somewhere to test against.  This is difficult to keep on top of, makes for brittle/flickering tests, and tightly couples your tests to someone else's code.
