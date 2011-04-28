@@ -1,0 +1,102 @@
+#rest-server-driver
+
+The rest-server-driver is a library which enables _low-cost_, _fluent_ and _readable_ acceptance tests of your RESTful service.  At its heart it is an HTTP client with an extremely simple interface, and a lot of Hamcrest matchers to help you verify that you get the response you are expecting.
+
+## Maven dependency
+
+```xml
+        <dependency>
+            <groupId>com.github.rest-driver</groupId>
+            <artifactId>rest-server-driver</artifactId>
+            <version>1.0.0</version>
+            <scope>test</scope>
+        </dependency>
+```
+
+## Example uses
+
+Assuming that your service is up and running at `BASE_URL`:
+
+### Simple GETs
+
+```java
+    @Test
+    public void getJsonResponse() {
+
+        Response response = get(BASE_URL + "/things/5", header("Accept", "application/json"));
+
+        // Hamcrest matcher for HTTP status code
+        assertThat(response, hasStatusCode(200));
+
+        // Hamcrest matchers for HTTP headers
+        assertThat(response, hasHeaderWithValue("Content-Type", equalTo("application/json")));
+
+        // Marshalling of response body, and Hamcrest matcher for JSON
+        assertThat(response.asJson(), hasJsonValue("id", equalTo(5)));
+    }
+```
+
+```java
+    @Test
+    public void getXmlResponse() {
+
+        Response response = get(BASE_URL + "/things/5", header("Accept", "application/xml"));
+
+        // Marshalling of XML response body, and Hamcrest includes XPath matcher
+        assertThat(response.asXml(), hasXpath("/root/id", equalTo(5)));
+    }
+```
+
+All errors are wrapped as suitable subclasses of RuntimeException.
+
+### POST, PUT
+
+
+```java
+    @Test
+    public void postSomeJson() {
+
+        String someJson = .......;
+
+        Response response = post(BASE_URL + "/things", body(someJson, "application/json"));
+        assertThat(response, hasStatusCode( 201 ));
+    }
+```
+
+
+```java
+    @Test
+    public void putSomeData() {
+
+        String someData = .......;
+
+        // There are numerous aliases: put, putOf, doPutOf, putting - whatever sounds best to you
+        Response response = doPutOf(BASE_URL + "/things", body(someData, "application/whatever"));
+        assertThat(response, hasStatusCode( 204 ));
+    }
+```
+
+### DELETE
+```java
+    @Test
+    public void deleteThatResource() {
+        Response response = selete(BASE_URL + "/things/100");
+        assertThat(response, hasStatusCode( 204 ));
+    }
+```
+
+### OPTIONS
+
+```java
+    @Test
+    public void optionsShouldReturnGetAndDeleteButNotPutAndPost() {
+
+        Response response = options(BASE_URL + "/things/100");
+
+        assertThat(response, hasStatusCode(200));
+        assertThat(response, hasHeaderWithValue("Allow", containsString("GET")));
+        assertThat(response, hasHeaderWithValue("Allow", containsString("DELETE")));
+        assertThat(response, hasHeaderWithValue("Allow", not(containsString("PUT"))));
+        assertThat(response, hasHeaderWithValue("Allow", not(containsString("POST"))));
+    }
+```
