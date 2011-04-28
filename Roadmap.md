@@ -8,6 +8,11 @@ The first release into mvn central.  We expect this release to be made very soon
 
 Issues relating to milestone 1.0.0 are [here](https://github.com/rest-driver/rest-driver/issues?milestone=1).
 
+### 1.0.1
+
+Allow PUT and POST without body (issue #15)
+SLF4J Woes (junk to stdout) (issue #13)
+
 ## Version 2 (codename: Sooty)
 
 Improvements and enhancements to core functionality.  Better error diagnosis especially.
