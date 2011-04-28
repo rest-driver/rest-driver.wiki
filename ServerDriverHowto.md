@@ -4,7 +4,7 @@ The rest-server-driver is a library which enables _low-cost_, _fluent_ and _read
 
 ## Maven dependency
 
-```
+```xml
         <dependency>
             <groupId>com.github.rest-driver</groupId>
             <artifactId>rest-server-driver</artifactId>
