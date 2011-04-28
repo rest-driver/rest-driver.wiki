@@ -75,3 +75,28 @@ All errors are wrapped as suitable subclasses of RuntimeException.
         assertThat(response, hasStatusCode( 204 ));
     }
 ```
+
+### DELETE
+```java
+    @Test
+    public void deleteThatResource() {
+        Response response = selete(BASE_URL + "/things/100");
+        assertThat(response, hasStatusCode( 204 ));
+    }
+```
+
+### OPTIONS
+
+```java
+    @Test
+    public void optionsShouldReturnGetAndDeleteButNotPutAndPost() {
+
+        Response response = options(BASE_URL + "/things/100");
+
+        assertThat(response, hasStatusCode(200));
+        assertThat(response, hasHeaderWithValue("Allow", containsString("GET")));
+        assertThat(response, hasHeaderWithValue("Allow", containsString("DELETE")));
+        assertThat(response, hasHeaderWithValue("Allow", not(containsString("PUT"))));
+        assertThat(response, hasHeaderWithValue("Allow", not(containsString("POST"))));
+    }
+```
