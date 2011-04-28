@@ -70,7 +70,8 @@ All errors are wrapped as suitable subclasses of RuntimeException.
 
         String someData = .......;
 
-        Response response = put(BASE_URL + "/things", body(someData, "application/whatever"));
+        // There are numerous aliases: put, putOf, doPutOf, putting - whatever sounds best to you
+        Response response = doPutOf(BASE_URL + "/things", body(someData, "application/whatever"));
         assertThat(response, hasStatusCode( 204 ));
     }
 ```
