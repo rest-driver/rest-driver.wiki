@@ -10,8 +10,8 @@ Issues relating to milestone 1.0.0 are [here](https://github.com/rest-driver/res
 
 ### 1.0.1
 
-- Allow PUT and POST without body (issue #15)
-- SLF4J Woes (junk to stdout) (issue #13)
+- Allow PUT and POST without body (issue #15 )
+- SLF4J Woes (junk to stdout) (issue #13 )
 
 ## Version 2 (codename: Sooty)
 
