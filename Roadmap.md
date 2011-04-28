@@ -13,6 +13,11 @@ Issues relating to milestone 1.0.0 are [here](https://github.com/rest-driver/res
 - Allow PUT and POST without body (issue #15)
 - SLF4J Woes (junk to stdout) (issue #13)
 
+### 1.0.2
+
+- Single arg headers (ie "name: value" instead of "name","value") (issue #16)
+- Dependency scope was wrong for client-driver in server-driver's pom (issue #24)
+
 ## Version 2 (codename: Sooty)
 
 Improvements and enhancements to core functionality.  Better error diagnosis especially.
