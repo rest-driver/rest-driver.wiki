@@ -21,7 +21,7 @@ Assuming that your service is up and running at `BASE_URL`:
 
 ```java
     @Test
-    public void getJsonResponseReturns200WithCorrectHeadersAndContent() {
+    public void getJsonResponse() {
 
         Response response = get(BASE_URL + "/things/5", header("Accept", "application/json"));
 
@@ -38,11 +38,39 @@ Assuming that your service is up and running at `BASE_URL`:
 
 ```java
     @Test
-    public void getJsonResponseReturns200WithCorrectHeadersAndContent() {
+    public void getXmlResponse() {
 
         Response response = get(BASE_URL + "/things/5", header("Accept", "application/xml"));
 
         // Marshalling of XML response body, and Hamcrest includes XPath matcher
         assertThat(response.asXml(), hasXpath("/root/id", equalTo(5)));
+    }
+```
+
+All errors are wrapped as suitable subclasses of RuntimeException.
+
+### POST, PUT
+
+
+```java
+    @Test
+    public void postSomeJson() {
+
+        String someJson = .......;
+
+        Response response = post(BASE_URL + "/things", body(someJson, "application/json"));
+        assertThat(response, hasStatusCode( 201 ));
+    }
+```
+
+
+```java
+    @Test
+    public void putSomeData() {
+
+        String someData = .......;
+
+        Response response = put(BASE_URL + "/things", body(someData, "application/whatever"));
+        assertThat(response, hasStatusCode( 204 ));
     }
 ```
