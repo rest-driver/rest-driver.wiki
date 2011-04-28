@@ -17,15 +17,32 @@ The rest-server-driver is a library which enables _low-cost_, _fluent_ and _read
 
 Assuming that your service is up and running at `BASE_URL`:
 
+### Simple GETs
+
 ```java
     @Test
     public void getJsonResponseReturns200WithCorrectHeadersAndContent() {
 
         Response response = get(BASE_URL + "/things/5", header("Accept", "application/json"));
 
+        // Hamcrest matcher for HTTP status code
         assertThat(response, hasStatusCode(200));
+
+        // Hamcrest matchers for HTTP headers
         assertThat(response, hasHeaderWithValue("Content-Type", equalTo("application/json")));
+
+        // Marshalling of response body, and Hamcrest matcher for JSON
         assertThat(response.asJson(), hasJsonValue("id", equalTo(5)));
     }
+```
 
+```java
+    @Test
+    public void getJsonResponseReturns200WithCorrectHeadersAndContent() {
+
+        Response response = get(BASE_URL + "/things/5", header("Accept", "application/xml"));
+
+        // Marshalling of XML response body, and Hamcrest includes XPath matcher
+        assertThat(response.asXml(), hasXpath("/root/id", equalTo(5)));
+    }
 ```
