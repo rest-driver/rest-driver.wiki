@@ -82,7 +82,7 @@ All errors are wrapped as suitable subclasses of RuntimeException.
 ```java
     @Test
     public void deleteThatResource() {
-        Response response = selete(BASE_URL + "/things/100");
+        Response response = delete(BASE_URL + "/things/100");
         assertThat(response, hasStatusCode( 204 ));
     }
 ```
