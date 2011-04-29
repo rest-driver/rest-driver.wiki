@@ -26,6 +26,6 @@ Issues relating to milestone 2.0.0 are [here](https://github.com/rest-driver/res
 
 ## Version 3 (codename: Bungle)
 
-Long-term plans include - support for other JVM languages, support for more esoteric HTTP commands.
+Long-term plans include - support for other JVM languages.
 
 Issues relating to milestone 3.0.0 are [here](https://github.com/rest-driver/rest-driver/issues?milestone=3).
