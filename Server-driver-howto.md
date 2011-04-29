@@ -41,8 +41,8 @@ Assuming that your service is up and running at `BASE_URL`:
 ```java
     @Test
     public void getXmlResponse() {
-
-        Response response = get(BASE_URL + "/things/5", header("Accept", "application/xml"));
+        // optional syntax for gets and headers
+        Response response = doGetOf(BASE_URL + "/things/5", header("Accept: application/xml"));
 
         // Marshalling of XML response body, and Hamcrest includes XPath matcher
         assertThat(response.asXml(), hasXpath("/root/id", equalTo(5)));
