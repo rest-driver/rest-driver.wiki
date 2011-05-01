@@ -6,8 +6,6 @@ What's planned for our future releases
 
 The first release into mvn central.
 
-Issues relating to milestone 1.0.0 are [here](https://github.com/rest-driver/rest-driver/issues?milestone=1).
-
 ### 1.0.1
 
 - Allow PUT and POST without body (issue #15)
@@ -18,14 +16,9 @@ Issues relating to milestone 1.0.0 are [here](https://github.com/rest-driver/res
 - Single arg headers (ie "name: value" instead of "name","value") (issue #16)
 - Dependency scope was wrong for client-driver in server-driver's pom (issue #24)
 
-## Version 2 (codename: Sooty)
+### 1.0.3
 
-Improvements and enhancements to core functionality.  Better error diagnosis especially.
+- rest-server-driver does not follow 3xx redirects now (no issue#)
 
-Issues relating to milestone 2.0.0 are [here](https://github.com/rest-driver/rest-driver/issues?milestone=2).
 
-## Version 3 (codename: Bungle)
-
-Long-term plans include - support for other JVM languages.
-
-Issues relating to milestone 3.0.0 are [here](https://github.com/rest-driver/rest-driver/issues?milestone=3).
+Upcoming work is [here](https://github.com/rest-driver/rest-driver/issues). 
