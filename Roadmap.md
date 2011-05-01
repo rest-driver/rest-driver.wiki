@@ -18,7 +18,7 @@ The first release into mvn central.
 
 ### 1.0.3
 
-- rest-server-driver does not follow 3xx redirects now (no issue#)
+- rest-server-driver does not follow 3xx redirects now (issue #29)
 
 
 Upcoming work is [here](https://github.com/rest-driver/rest-driver/issues). 
