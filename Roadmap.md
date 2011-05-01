@@ -20,5 +20,8 @@ The first release into mvn central.
 
 - rest-server-driver does not follow 3xx redirects now (issue #29)
 
+## Version 2 (codename:  Bungle)
+
+Once all major issues are ironed out and the API is stabilised we will release 2.0.0.  There will be no breaking changes until this release.
 
 Upcoming work is [here](https://github.com/rest-driver/rest-driver/issues). 
