@@ -22,7 +22,7 @@ The first release into mvn central.
 
 ### 1.0.4
 
-- HTTP headers' fields are treated as case-insensitive as per ((http://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html#sec4.2)) (issue #26)
+- HTTP headers' fields are treated as case-insensitive as per http://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html#sec4.2 (issue #26)
 - Client-driver tests now use hamcrest & mockito (issue #17)
 
 ## Version 2 (codename:  Bungle)
