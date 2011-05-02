@@ -24,6 +24,7 @@ The first release into mvn central.
 
 - HTTP headers' fields are treated as case-insensitive as per http://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html#sec4.2 (issue #26)
 - Client-driver tests now use hamcrest & mockito (issue #17)
+- Extract single headers from responses (issue #27)
 
 ## Version 2 (codename:  Bungle)
 
