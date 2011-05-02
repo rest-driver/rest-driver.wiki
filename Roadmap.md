@@ -20,6 +20,11 @@ The first release into mvn central.
 
 - rest-server-driver does not follow 3xx redirects now (issue #29)
 
+### 1.0.4
+
+- HTTP headers' fields are treated as case-insensitive as per ((http://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html#sec4.2)) (issue #26)
+- Client-driver tests now use hamcrest & mockito (issue #17)
+
 ## Version 2 (codename:  Bungle)
 
 Once all major issues are ironed out and the API is stabilised we will release 2.0.0.  There will be no breaking changes until this release.
