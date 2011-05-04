@@ -13,7 +13,7 @@ The rest-server-driver is a library which enables _low-cost_, _fluent_ and _read
         </dependency>
 ```
 
-We wrap all our dependencies' logging up in SLF4J, and include the slf4j-NOP appender to silence thier output.  If you want to use slf4j at the same time as using the rest server driver then you will have to exclude our dependency on slf4j-nop. 
+We wrap all our dependencies' logging up in SLF4J, and include the slf4j-NOP appender to silence their output.  If you want to use slf4j at the same time as using the rest server driver then you will have to exclude our dependency on slf4j-nop. 
 
 ## Example uses
 
