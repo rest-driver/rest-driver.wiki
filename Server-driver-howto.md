@@ -8,7 +8,8 @@ The rest-server-driver is a library which enables _low-cost_, _fluent_ and _read
         <dependency>
             <groupId>com.github.rest-driver</groupId>
             <artifactId>rest-server-driver</artifactId>
-            <version>X.X.X</version> <!-- look at main wiki page to find the latest version -->
+            <!-- look at main wiki page to find the latest version -->
+            <version>X.X.X</version>
             <scope>test</scope>
         </dependency>
 ```
