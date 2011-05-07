@@ -26,6 +26,12 @@ The first release into mvn central.
 - Client-driver tests now use hamcrest & mockito (issue #17)
 - Extract single headers from responses (issue #27)
 
+### 1.0.5
+
+- HasStatusCode matcher no longer includes details of the response body (issue #23)
+- asXml helper method required a String, now can also accept a Response (issue #33)
+- toString() method of DefaultResponse class now displays a more HTTP-like output. Existing output is available via the toCompactString() method (issue #25)
+
 ## Version 2 (codename:  Bungle)
 
 Once all major issues are ironed out and the API is stabilised we will release 2.0.0.  There will be no breaking changes until this release.
