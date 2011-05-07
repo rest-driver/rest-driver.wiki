@@ -32,6 +32,12 @@ The first release into mvn central.
 - asXml helper method required a String, now can also accept a Response (issue #33)
 - toString() method of DefaultResponse class now displays a more HTTP-like output. Existing output is available via the toCompactString() method (issue #25)
 
+### 1.0.6
+
+- Wider variety of hasJsonValue types supported (bool, null, double) (issue #4)
+- Fix some UTF-8 problem with the LICENSE file which was sometimes causing incorrect file headers (no issue#)
+- Remove in-code references to http-test-bench (old client-driver project name) (issue #11)
+
 ## Version 2 (codename:  Bungle)
 
 Once all major issues are ironed out and the API is stabilised we will release 2.0.0.  There will be no breaking changes until this release.
