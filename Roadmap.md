@@ -38,6 +38,12 @@ The first release into mvn central.
 - Fix some UTF-8 problem with the LICENSE file which was sometimes causing incorrect file headers (no issue#)
 - Remove in-code references to http-test-bench (old client-driver project name) (issue #11)
 
+### 1.0.7
+
+- Client-driver now supports creating an empty response directly (issue #36)
+- A Url class is provided in the server-driver to to aid creation of urls (issue #31)
+- JUnit ```@Rule``` support for the client-driver, streamlining the use of the client-driver (issue #22)
+
 ## Version 2 (codename:  Bungle)
 
 Once all major issues are ironed out and the API is stabilised we will release 2.0.0.  There will be no breaking changes until this release.
