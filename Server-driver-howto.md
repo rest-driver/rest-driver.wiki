@@ -103,3 +103,14 @@ All errors are wrapped as suitable subclasses of RuntimeException.
         assertThat(response, hasHeader("Allow", not(containsString("POST"))));
     }
 ```
+
+## The Url class
+
+We've provided a convenience class called `Url` for creating, ummm... your Urls.  Witness:
+
+```java
+    // http://localhost/c/?a=b  :)
+    Url url = new Url("http://localhost").withPath("c/").withParam("a", "b");
+```
+
+The Url class escapes correctly in each part of the URL and can be passed into each of the HTTP methods instead of a String
