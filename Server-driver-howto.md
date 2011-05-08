@@ -106,7 +106,7 @@ All errors are wrapped as suitable subclasses of RuntimeException.
 
 ## The Url class
 
-Since version 1.0.7, We've provided a convenience class called `Url` for creating, ummm... your Urls.  Witness:
+Since version 1.0.7, we've provided a convenience class called `Url` for creating, ummm... your Urls.  Witness:
 
 ```java
     // http://localhost/c/?a=b  :)
