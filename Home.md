@@ -8,7 +8,7 @@ There are two libraries here:
 
 **Latest version: 1.0.7**
 
-[[Downloads]] - [[Roadmap]] - [[Server Driver Howto]] - [[Client Driver Howto]]
+[[Downloads]] - [[Roadmap]] - [[Server Driver]] - [[Client Driver Howto]]
 
 ##Goals
 
