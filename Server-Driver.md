@@ -1,5 +1,3 @@
-#rest-server-driver
-
 The rest-server-driver is a library which enables _low-cost_, _fluent_ and _readable_ acceptance tests of your RESTful service.  At its heart it is an HTTP client with an extremely simple interface, and a lot of Hamcrest matchers to help you verify that you get the response you are expecting.
 
 ## Maven dependency
