@@ -11,3 +11,20 @@ The rest-client-driver is a library which simulates a RESTful service.  You can 
             <scope>test</scope>
         </dependency>
 ```
+
+## Example uses
+
+We use JUnit's `@Rule` annotation to add the client-driver to a test.
+
+```java
+    @Rule
+    public ClientDriverRule driver = new ClientDriverRule();
+```
+
+The driver will have all expectations cleared before each test. In your test you can add expectations to the driver:
+
+```java
+    driver.addExpectation(new ClientDriverRequest("/blah"), new ClientDriverResponse("").withStatus(404));
+```
+
+At present the expectations are matched without considering the order and one expectation must be added for each URL that is called.
