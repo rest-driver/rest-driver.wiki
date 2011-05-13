@@ -20,10 +20,10 @@ Everyone knows that testing is good for your health and REST is good for your sa
 In order to do thorough testing of your RESTful service, you'll have to make actual HTTP requests and check the actual HTTP responses from your service.  REST driver makes this as easy as:
 
 ```java
-    Response response = get( "http://www.example.com" );
+Response response = get( "http://www.example.com" );
 
-    assertThat(response, hasStatusCode(200));
-    assertThat(response.asJson(), hasJsonValue("name", containsString("jeff")));
+assertThat(response, hasStatusCode(200));
+assertThat(response.asJson(), hasJsonValue("name", containsString("jeff")));
 ```
 
 ##REST client driver
@@ -33,10 +33,10 @@ If you have a client for a RESTful service, it's not ideal to have an actual ser
 We provide a mock-like interface which launches a real HTTP server and allows setup like this:
 
 ```java
-    new TestBenchFactory()
-            .createBenchServer()
-            .addExpectation(new BenchRequest("/"), 
-                            new BenchResponse("Content"));
+new TestBenchFactory()
+        .createBenchServer()
+        .addExpectation(new BenchRequest("/"), 
+                        new BenchResponse("Content"));
 ```
 
 The server will listen for a requests and respond with the replies you set.  Any unexpected action or unmet expectation will fail your tests.
