@@ -28,3 +28,5 @@ The driver will have all expectations cleared before each test. In your test you
 ```
 
 At present the expectations are matched without considering the order and one expectation must be added for each URL that is called.
+
+At the end of each test the driver checks whether there were any requests made that it wasn't expecting or whether any of the requests it did expect were unfulfilled. If there is any discrepancy it throws an instance of `ClientDriverFailedExpectationException`.
