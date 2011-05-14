@@ -44,6 +44,10 @@ The first release into mvn central.
 - A Url class is provided in the server-driver to to aid creation of urls (issue #31)
 - JUnit ```@Rule``` support for the client-driver, streamlining the use of the client-driver (issue #22)
 
+### 1.0.8
+
+- Server-driver support for matching dates (issue #28)
+
 ## Version 2 (codename:  Bungle)
 
 Once all major issues are ironed out and the API is stabilised we will release 2.0.0.  There will be no breaking changes until this release.
