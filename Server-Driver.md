@@ -6,7 +6,7 @@ The rest-server-driver is a library which enables _low-cost_, _fluent_ and _read
 <dependency>
     <groupId>com.github.rest-driver</groupId>
     <artifactId>rest-server-driver</artifactId>
-    <version>1.0.7</version>
+    <version>1.0.8</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -104,7 +104,7 @@ public void optionsShouldReturnGetAndDeleteButNotPutAndPost() {
 
 ## The Url class
 
-Since version 1.0.7, we've provided a convenience class called `Url` for creating, ummm... your Urls.  Witness:
+Since version 1.0.8, we've provided a convenience class called `Url` for creating, ummm... your Urls.  Witness:
 
 ```java
 // http://localhost/c/?a=b  :)
