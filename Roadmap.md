@@ -48,6 +48,16 @@ The first release into mvn central.
 
 - Server-driver support for matching dates (issue #28)
 
+### 1.1.0
+
+- ClientDriver JUnit rule now allows deprecation of old ClientDriverUnitTest (issue #22)
+- JSONpath support (issue #32)
+- Many and varied tidyups and extra tests
+- Autoamtic updating of wiki pages post-release (issue #37)
+
+
+
+
 ## Version 2 (codename:  Bungle)
 
 Once all major issues are ironed out and the API is stabilised we will release 2.0.0.  There will be no breaking changes until this release.
