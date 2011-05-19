@@ -36,7 +36,7 @@ We provide a mock-like interface which launches a real HTTP server and allows se
 new ClientDriverFactory()
         .createClientDriver()
         .addExpectation(new ClientDriverRequest("/"), 
-                        new ClientDriverResponse("Content"));
+                        new ClientDriverResponse("Content"),withHeader("Content-Type", "text/plain"));
 ```
 
 The server will listen for a requests and respond with the replies you set.  Any unexpected action or unmet expectation will fail your tests.
