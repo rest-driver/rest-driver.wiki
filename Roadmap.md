@@ -1,11 +1,5 @@
 #Roadmap
 
-What's planned for our future releases
-
-## Version 1 (codename: Geoffrey)
-
-The first release into mvn central.
-
 ### 1.0.1
 
 - Allow PUT and POST without body (issue #15)
@@ -55,11 +49,10 @@ The first release into mvn central.
 - Many and varied tidyups and extra tests
 - Autoamtic updating of wiki pages post-release (issue #37)
 
+### 1.1.1
 
-
-
-## Version 2 (codename:  Bungle)
-
-Once all major issues are ironed out and the API is stabilised we will release 2.0.0.  There will be no breaking changes until this release.
+- Url class is no longer final and can be used as intended (issue #42)
+- ClientDriver will now allow users to specify a port to run on (issue #2)
+- hasJsonPath matcher allows checking for the existence of a result rather than always having to assert on the content (issue #43)
 
 Upcoming work is [here](https://github.com/rest-driver/rest-driver/issues). 
