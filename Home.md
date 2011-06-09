@@ -7,7 +7,7 @@ There are two libraries here:
 * REST server driver - for testing your RESTful service
 * REST client driver - for testing your RESTful client
 
-**Latest version: 1.1.0**
+**Latest version: 1.1.1**
 
 [[Downloads]] - [[Roadmap]] - [[Server Driver]] - [[Client Driver]]
 
