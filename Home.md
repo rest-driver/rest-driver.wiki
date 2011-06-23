@@ -23,7 +23,7 @@ In order to do thorough testing of your RESTful service, you'll have to make act
 Response response = get( "http://www.example.com" );
 
 assertThat(response, hasStatusCode(200));
-assertThat(response.asJson(), hasJsonValue("name", containsString("jeff")));
+assertThat(response.asJson(), hasJsonPath("$.name", equalTo("jeff")));
 ```
 
 ##REST client driver
