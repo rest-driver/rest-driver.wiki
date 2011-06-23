@@ -33,10 +33,9 @@ If you have a client for a RESTful service, it's not ideal to have an actual ser
 We provide a mock-like interface which launches a real HTTP server and allows setup like this:
 
 ```java
-new ClientDriverFactory()
-        .createClientDriver()
-        .addExpectation(new ClientDriverRequest("/"), 
-                        new ClientDriverResponse("Content"),withHeader("Content-Type", "text/plain"));
+    clientDriver.addExpectation(new ClientDriverRequest("/"), 
+                                new ClientDriverResponse("Content") 
+                                      .withHeader("Content-Type", "text/plain"));
 ```
 
 The server will listen for a requests and respond with the replies you set.  Any unexpected action or unmet expectation will fail your tests.
