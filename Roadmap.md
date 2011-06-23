@@ -55,4 +55,10 @@
 - ClientDriver will now allow users to specify a port to run on (issue #2)
 - hasJsonPath matcher allows checking for the existence of a result rather than always having to assert on the content (issue #43)
 
+### 1.1.2
+
+- support for HEAD in client-driver (#20)
+- proxy support in server-driver (#44)
+- bug fix for NPE in HasJsonPath matcher (#47)
+
 Upcoming work is [here](https://github.com/rest-driver/rest-driver/issues). 
