@@ -34,7 +34,7 @@ We provide a mock-like interface which launches a real HTTP server and allows se
 
 ```java
     clientDriver.addExpectation(new ClientDriverRequest("/"), 
-                                new ClientDriverResponse("Content") 
+                                new ClientDriverResponse("some wonderful content") 
                                       .withHeader("Content-Type", "text/plain"));
 ```
 
