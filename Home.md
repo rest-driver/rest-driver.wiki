@@ -39,3 +39,5 @@ We provide a mock-like interface which launches a real HTTP server and allows se
 ```
 
 The server will listen for a requests and respond with the replies you set.  Any unexpected action or unmet expectation will fail your tests.
+
+You can also use the client-driver to mock out any remote services which your RESTful service uses.
