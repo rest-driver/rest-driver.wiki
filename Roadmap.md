@@ -61,4 +61,9 @@
 - proxy support in server-driver (#44)
 - bug fix for NPE in HasJsonPath matcher (#47)
 
+### 1.1.3
+
+- added Response#asText() (issue #53)
+- allow users to specify the number of times they want a request to match (issue #45)
+
 Upcoming work is [here](https://github.com/rest-driver/rest-driver/issues). 
