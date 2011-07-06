@@ -63,6 +63,7 @@
 
 ### 1.1.3
 
+- support for HEAD in server-driver (#20)
 - added Response#asText() (issue #53)
 - allow users to specify the number of times they want a request to match (issue #45)
 
