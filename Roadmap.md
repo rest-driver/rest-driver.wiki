@@ -67,4 +67,10 @@
 - added Response#asText() (issue #53)
 - allow users to specify the number of times they want a request to match (issue #45)
 
+### 1.1.4
+
+- static methods for constructing client-driver requests and responses (#51)
+- default status code for empty response changed to 204 (#59)
+- response body reading will use given content-encoding and default to UTF-8 only if nothing else is present (#58)
+
 Upcoming work is [here](https://github.com/rest-driver/rest-driver/issues). 
