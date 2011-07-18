@@ -104,7 +104,7 @@ public void optionsShouldReturnGetAndDeleteButNotPutAndPost() {
 
 ## The Url class
 
-Since version 1.1.4, we've provided a convenience class called `Url` for creating, ummm... your Urls.  Witness:
+We've provided a convenience class called `Url` for creating, ummm... your Urls.  Witness:
 
 ```java
 // http://localhost/c/?a=b  :)
