@@ -73,4 +73,12 @@
 - default status code for empty response changed to 204 (#59)
 - response body reading will use given content-encoding and default to UTF-8 only if nothing else is present (#58)
 
+### 1.1.5
+
+- a dependency updating and tweaking release
+
+### 1.1.6
+
+- client driver rule can be used on a specified port (#64)
+
 Upcoming work is [here](https://github.com/rest-driver/rest-driver/issues). 
