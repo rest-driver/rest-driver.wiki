@@ -131,9 +131,13 @@ The Url class escapes correctly in each part of the URL and can be passed into e
 Lets say you PUT something onto a service, and you get back a `202: Accepted` ([ref](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.3)).  You want to verify that the resource is eventually created (at the location specified in the `Location` header of the 202 response, naturally!).  You have no choice in this situation but to set a time limit (say, 10 seconds), but you don't want to just sleep for 10 seconds because the test will always take a long time even if the service is super fast.  Enter polling:
 
 ```java
+        Response putResponse = doPutOf(creationUrl, body(somthing, someContentType));
+        assertThat(putResponse, hasStatusCode(202));
+
+        Url checkUrl = url(putResponse.getHeader("location"));
         new Poller(times(10), every(1, TimeUnit.SECONDS)) {
             public void poll() {
-                assertThat( get(yourUrl), hasStatusCode(200) );
+                assertThat( get(checkUrl), hasStatusCode(200) );
             }
         };
 ```
