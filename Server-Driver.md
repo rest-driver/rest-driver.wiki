@@ -113,16 +113,19 @@ public void optionsShouldReturnGetAndDeleteButNotPutAndPost() {
 We've provided a convenience class called `Url`.  Witness:
 
 ```java
-// http://localhost/c/?a=b  :)
-Url url = new Url("http://localhost").withPath("c/").withParam("a", "b");
+// http://localhost/c?a=b  :)
+Url url = new Url("http://localhost").withPath("c").withParam("a", "b");
 ```
 
-We have provided many static helper methods to enable fluency in the rest-driver interfaces and in your tests.  So you can use it like this too:
+You don't have to be careful of trimming and chomping `/` between path segments.  We'll make sure there is one and only one.  We have provided many static helper methods to enable fluency in the rest-driver interfaces and in your tests.  So you can use it like this too:
 
 ```java
-Reponse response = getOf( url("http://localhost").withPath("c/").withParam("a", "b") );
+Reponse response = getOf( url("http://localhost").withPath("c").withParam("a", "b") );
 ```
 
+The Url class escapes correctly in each part of the URL and can be passed into each of the HTTP methods instead of a String.  We recommend highly that you subclass Url and provide something semantically meaningful in your domain.  Anything may be passed to the `doGetOf` methods so long as it produces something sensible in response to `.toString()`.
 
 
-The Url class escapes correctly in each part of the URL and can be passed into each of the HTTP methods instead of a String
+## Polling
+
+Lets say you PUT something onto a service, and you get back a `202: Accepted` ([ref](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.3)).  You want to verify that the resource is eventually created (at the location specified in the `Location` header of the 202 response, naturally!)
