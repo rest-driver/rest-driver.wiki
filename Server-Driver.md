@@ -1,8 +1,12 @@
 The rest-server-driver is a library which enables _low-cost_, _fluent_ and _readable_ acceptance tests of your RESTful service.  At its heart it is an HTTP client with an extremely simple interface, and a lot of Hamcrest matchers to help you verify that you get the response you are expecting.
 
-1\. [Maven dependency](#maven)
-2\. [Example uses](#header2)
-1.1\. [Simple GETs](#header2a)
+[Maven dependency](#maven)
+[Example uses](#examples)
+  [Simple GETs](#examples-get)
+  [PUTs and POSTs](#examples-post-put)
+  [DELETE](#examples-delete)
+  [OPTIONS](#examples-options)
+[Url class](#url)
 
 <a name="maven"/>
 ## Maven dependency
@@ -18,10 +22,12 @@ The rest-server-driver is a library which enables _low-cost_, _fluent_ and _read
 
 We wrap all our dependencies' logging up in SLF4J, and include the slf4j-NOP appender to silence their output.  If you want to use slf4j at the same time as using the rest server driver then you will have to exclude our dependency on slf4j-nop. 
 
+<a name="examples"/>
 ## Example uses
 
 Assuming that your service is up and running at `BASE_URL`:
 
+<a name="examples-get"/>
 ### Simple GETs
 
 ```java
@@ -61,8 +67,8 @@ public void getXmlResponse() {
 
 All errors are wrapped as suitable subclasses of RuntimeException.
 
+<a name="examples-post-put"/>
 ### POST, PUT
-
 
 ```java
 @Test
@@ -88,6 +94,7 @@ public void putSomeData() {
 }
 ```
 
+<a name="examples-delete"/>
 ### DELETE
 ```java
 @Test
@@ -97,6 +104,7 @@ public void deleteThatResource() {
 }
 ```
 
+<a name="examples-options"/>
 ### OPTIONS
 
 ```java
@@ -112,7 +120,7 @@ public void optionsShouldReturnGetAndDeleteButNotPutAndPost() {
     assertThat(response, hasHeader("Allow", not(containsString("POST"))));
 }
 ```
-
+<a name="url"/>
 ## The Url class
 
 We've provided a convenience class called `Url`.  Witness:
