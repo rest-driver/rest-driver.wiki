@@ -1,11 +1,11 @@
 The rest-server-driver is a library which enables _low-cost_, _fluent_ and _readable_ acceptance tests of your RESTful service.  At its heart it is an HTTP client with an extremely simple interface, and a lot of Hamcrest matchers to help you verify that you get the response you are expecting.
 
-[Maven dependency](#maven)
-[Example uses](#examples)
-  [Simple GETs](#examples-get)
-  [PUTs and POSTs](#examples-post-put)
-  [DELETE](#examples-delete)
-  [OPTIONS](#examples-options)
+[Maven dependency](#maven)  
+[Example uses](#examples)  
+  [Simple GETs](#examples-get)  
+  [PUTs and POSTs](#examples-post-put)  
+  [DELETE](#examples-delete)  
+  [OPTIONS](#examples-options)  
 [Url class](#url)
 
 <a name="maven"/>
