@@ -142,4 +142,4 @@ Lets say you PUT something onto a service, and you get back a `202: Accepted` ([
         };
 ```
 
-This takes care of the sleeping and retrying for you, will exit quickly if your service is quick and will throw the correct `AssertionError` if the service does not respond quickly enough.  NB the call to `get` *will* be retried multiple times, but of course get is idempotent in your RESTful service, isn't it?
+This takes care of the sleeping and retrying for you, will exit quickly if your service is quick and will throw the correct `AssertionError` if the service does not respond quickly enough.  NB the call to `get(checkUrl)` *will* be retried multiple times, but of course GET is idempotent in your RESTful service, so that's cool.
