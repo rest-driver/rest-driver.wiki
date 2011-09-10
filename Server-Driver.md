@@ -151,7 +151,7 @@ Lets say you PUT something onto a service, and you get back a `202 Accepted` ([r
         Url checkUrl = url(putResponse.getHeader("location"));
         new Poller(times(10), every(1, TimeUnit.SECONDS)) {
             public void poll() {
-                assertThat( get(checkUrl), hasStatusCode(200) );
+                assertThat(get(checkUrl), hasStatusCode(200));
             }
         };
 ```
