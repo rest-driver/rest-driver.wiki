@@ -1,7 +1,5 @@
 The rest-server-driver is a library which enables _low-cost_, _fluent_ and _readable_ acceptance tests of your RESTful service.  At its heart it is an HTTP client with an extremely simple interface, and a lot of Hamcrest matchers to help you verify that you get the response you are expecting.
 
-!TOC
-
 ## Maven dependency
 
 ```xml
@@ -35,8 +33,14 @@ public void getJsonResponse() {
 
     // Marshalling of response body, and Hamcrest matcher for JSON
     assertThat(response.asJson(), hasJsonValue("id", equalTo(5)));
+
+    // or - using JsonPath
+    assertThat(response.asJson(), hasJsonPath("$.id", equalTo(5)));
+
 }
 ```
+
+More information about jsonpath syntax: http://code.google.com/p/json-path/
 
 ```java
 @Test
