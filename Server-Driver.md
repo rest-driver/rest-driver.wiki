@@ -2,10 +2,10 @@ The rest-server-driver is a library which enables _low-cost_, _fluent_ and _read
 
 *  [Maven dependency](#maven)  
 *  [Example uses](#examples)  
-*    [Simple GETs](#examples-get)  
-*    [PUTs and POSTs](#examples-post-put)  
-*    [DELETE](#examples-delete)  
-*    [OPTIONS](#examples-options)  
+  +  [Simple GETs](#examples-get)  
+  +  [PUTs and POSTs](#examples-post-put)  
+  +  [DELETE](#examples-delete)  
+  +  [OPTIONS](#examples-options)  
 *  [Url class](#url)
 *  [Polling](#polling)
 
