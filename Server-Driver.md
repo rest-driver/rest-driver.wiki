@@ -128,4 +128,14 @@ The Url class escapes correctly in each part of the URL and can be passed into e
 
 ## Polling
 
-Lets say you PUT something onto a service, and you get back a `202: Accepted` ([ref](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.3)).  You want to verify that the resource is eventually created (at the location specified in the `Location` header of the 202 response, naturally!)
+Lets say you PUT something onto a service, and you get back a `202: Accepted` ([ref](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.3)).  You want to verify that the resource is eventually created (at the location specified in the `Location` header of the 202 response, naturally!).  You have no choice in this situation but to set a time limit (say, 10 seconds), but you don't want to just sleep for 10 seconds because the test will always take a long time even if the service is super fast.  Enter polling:
+
+```java
+        new Poller(times(10), every(1, TimeUnit.SECONDS)) {
+            public void poll() {
+                assertThat( get(yourUrl), hasStatusCode(200) );
+            }
+        };
+```
+
+This takes care of the sleeping and retrying for you, will exit quickly if your service is quick and will throw the correct `AssertionError` if the service does not respond quickly enough.  NB the call to `get` *will* be retried multiple times, but of course get is idempotent in your RESTful service, isn't it?
