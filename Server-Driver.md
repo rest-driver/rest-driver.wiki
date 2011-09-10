@@ -110,11 +110,19 @@ public void optionsShouldReturnGetAndDeleteButNotPutAndPost() {
 
 ## The Url class
 
-We've provided a convenience class called `Url` for creating, ummm... your Urls.  Witness:
+We've provided a convenience class called `Url`.  Witness:
 
 ```java
 // http://localhost/c/?a=b  :)
 Url url = new Url("http://localhost").withPath("c/").withParam("a", "b");
 ```
+
+We have provided many static helper methods to enable fluency in the rest-driver interfaces and in your tests.  So you can use it like this too:
+
+```java
+Reponse response = getOf( url("http://localhost").withPath("c/").withParam("a", "b") );
+```
+
+
 
 The Url class escapes correctly in each part of the URL and can be passed into each of the HTTP methods instead of a String
