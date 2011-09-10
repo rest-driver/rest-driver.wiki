@@ -1,12 +1,13 @@
 The rest-server-driver is a library which enables _low-cost_, _fluent_ and _readable_ acceptance tests of your RESTful service.  At its heart it is an HTTP client with an extremely simple interface, and a lot of Hamcrest matchers to help you verify that you get the response you are expecting.
 
-[Maven dependency](#maven)  
-[Example uses](#examples)  
-  [Simple GETs](#examples-get)  
-  [PUTs and POSTs](#examples-post-put)  
-  [DELETE](#examples-delete)  
-  [OPTIONS](#examples-options)  
-[Url class](#url)
+*  [Maven dependency](#maven)  
+*  [Example uses](#examples)  
+*    [Simple GETs](#examples-get)  
+*    [PUTs and POSTs](#examples-post-put)  
+*    [DELETE](#examples-delete)  
+*    [OPTIONS](#examples-options)  
+*  [Url class](#url)
+*  [Polling](#polling)
 
 <a name="maven"/>
 ## Maven dependency
@@ -138,7 +139,7 @@ Reponse response = getOf( url("http://localhost").withPath("c").withParam("a", "
 
 The Url class escapes correctly in each part of the URL and can be passed into each of the HTTP methods instead of a String.  We recommend highly that you subclass Url and provide something semantically meaningful in your domain.  Anything may be passed to the `doGetOf` methods so long as it produces something sensible in response to `.toString()`.
 
-
+<a name="polling"/>
 ## Polling
 
 Lets say you PUT something onto a service, and you get back a `202: Accepted` ([ref](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.3)).  You want to verify that the resource is eventually created (at the location specified in the `Location` header of the 202 response, naturally!).  You have no choice in this situation but to set a time limit (say, 10 seconds), but you don't want to just sleep for 10 seconds because the test will always take a long time even if the service is super fast.  Enter polling:
