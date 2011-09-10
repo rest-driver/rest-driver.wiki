@@ -26,6 +26,8 @@ assertThat(response, hasStatusCode(200));
 assertThat(response.asJson(), hasJsonPath("$.name", equalTo("jeff")));
 ```
 
+More info: [[Server Driver]]
+
 ##REST client driver
 
 If you have a client for a RESTful service, it's not ideal to have an actual service running somewhere to test against.  This is difficult to keep on top of, makes for brittle/flickering tests, and tightly couples your tests to someone else's code.
@@ -40,3 +42,5 @@ clientDriver.addExpectation(onRequestTo("/").withMethod(Method.GET),
 The server will listen for a requests and respond with the replies you set.  Any unexpected action or unmet expectation will fail your tests.
 
 You can also use the client-driver to mock out any remote services which your RESTful service uses.
+
+More info: [[Client Driver]]
