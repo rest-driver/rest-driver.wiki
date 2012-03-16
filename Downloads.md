@@ -11,14 +11,14 @@ The REST-driver is available in Maven Central.  You can use it by adding the fol
 <dependency>
   <groupId>com.github.rest-driver</groupId>
   <artifactId>rest-client-driver</artifactId>
-  <version>1.1.20</version>
+  <version>1.1.21</version>
 </dependency>
 
 <!-- For the server driver -->
 <dependency>
   <groupId>com.github.rest-driver</groupId>
   <artifactId>rest-server-driver</artifactId>
-  <version>1.1.20</version>
+  <version>1.1.21</version>
 </dependency>
 ```
 
