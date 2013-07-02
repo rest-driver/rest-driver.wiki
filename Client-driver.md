@@ -6,7 +6,7 @@ The rest-client-driver is a library which simulates a RESTful service.  You can 
 <dependency>
     <groupId>com.github.rest-driver</groupId>
     <artifactId>rest-client-driver</artifactId>
-    <version>1.1.31</version>
+    <version>1.1.32</version>
     <scope>test</scope>
 </dependency>
 ```
