@@ -20,10 +20,23 @@ Everyone knows that testing is good for your health and REST is good for your sa
 In order to do thorough testing of your RESTful service, you'll have to make actual HTTP requests and check the actual HTTP responses from your service.  REST driver makes this as easy as:
 
 ```java
-Response response = get( "http://www.example.com" );
+import static com.github.restdriver.serverdriver.Matchers.*;
+import static com.github.restdriver.serverdriver.RestServerDriver.*;
+import static org.hamcrest.MatcherAssert.*;
+import static org.hamcrest.Matchers.*;
 
-assertThat(response, hasStatusCode(200));
-assertThat(response.asJson(), hasJsonPath("$.name", equalTo("jeff")));
+import org.junit.Test;
+
+import com.github.restdriver.serverdriver.http.response.Response;
+
+public class MyTest {
+    @Test
+    public void testExample() {
+        Response response = get( "http://www.example.com" );
+        assertThat(response, hasStatusCode(200));
+        assertThat(response.asJson(), hasJsonPath("$.name", equalTo("jeff")));
+    }
+}
 ```
 
 More info: [[Server Driver]]
@@ -35,8 +48,25 @@ If you have a client for a RESTful service, it's not ideal to have an actual ser
 We provide a mock-like interface which launches a real HTTP server and allows setup like this:
 
 ```java
-clientDriver.addExpectation(onRequestTo("/").withMethod(Method.GET), 
-                            giveResponse("some wonderful content").withHeader("Content-Type", "text/plain"));
+import static com.github.restdriver.clientdriver.RestClientDriver.*;
+
+import org.junit.Rule;
+import org.junit.Test;
+
+import com.github.restdriver.clientdriver.ClientDriverRequest.Method;
+import com.github.restdriver.clientdriver.ClientDriverRule;
+
+public class MyTest {
+    @Rule
+    public ClientDriverRule clientDriver = new ClientDriverRule(1234);
+    
+    @Test
+    public void testRoot() {
+        clientDriver.addExpectation(
+                onRequestTo("/").withMethod(Method.GET), 
+                giveResponse("some wonderful content", "text/plain"));
+    }
+}
 ```
 
 The server will listen for a requests and respond with the replies you set.  Any unexpected action or unmet expectation will fail your tests.
