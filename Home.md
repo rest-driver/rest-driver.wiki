@@ -7,7 +7,7 @@ There are two libraries here:
 * REST server driver - for testing your RESTful service
 * REST client driver - for testing your RESTful client & mocking remote services
 
-**Latest version: 1.1.41** (9 June 2014)
+**Latest version: 1.1.43** (9 June 2014)
 
 [[Downloads]] - [[Server Driver]] - [[Client Driver]]
 
