@@ -16,7 +16,7 @@ The rest-server-driver is a library which enables _low-cost_, _fluent_ and _read
 <dependency>
     <groupId>com.github.rest-driver</groupId>
     <artifactId>rest-server-driver</artifactId>
-    <version>1.1.45</version>
+    <version>2.0.0</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -142,7 +142,7 @@ The Url class escapes correctly in each part of the URL and can be passed into e
 <a name="polling"/>
 ## Polling
 
-Lets say you PUT something onto a service, and you get back a `202 Accepted` ([ref](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec1.1.45)).  You want to verify that the resource is eventually created (at the location specified in the `Location` header of the 202 response, naturally!).  You have no choice in this situation but to set a time limit (say, 10 seconds), but you don't want to just sleep for 10 seconds because the test will always take a long time even if the service is super fast.  Enter polling:
+Lets say you PUT something onto a service, and you get back a `202 Accepted` ([ref](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec2.0.0)).  You want to verify that the resource is eventually created (at the location specified in the `Location` header of the 202 response, naturally!).  You have no choice in this situation but to set a time limit (say, 10 seconds), but you don't want to just sleep for 10 seconds because the test will always take a long time even if the service is super fast.  Enter polling:
 
 ```java
         Response putResponse = doPutOf(creationUrl, body(somthing, someContentType));
